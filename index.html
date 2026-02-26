@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taqueria La Familia — North Denver's Best Mexican Restaurant</title>
+  <meta name="description" content="Taqueria La Familia — authentic Mexican food from Zacatecas, served with love in West Highlands, Denver. Westword Best Budget-Friendly Mexican Restaurant 2024. 4.7 stars, 1,300+ reviews." />
+  <meta property="og:title" content="Taqueria La Familia — Where Everyone Is Familia" />
+  <meta property="og:description" content="Family-owned for 12+ years in West Highlands, Denver. Real tacos. Real love. Westword Best of Denver 2024." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      --chile:    #8B2500;
+      --ember:    #E8621A;
+      --green:    #2D5016;
+      --cream:    #FAF4E8;
+      --dark:     #1A0A00;
+      --gold:     #C8941A;
+      --white:    #FFFDF7;
+      --muted:    rgba(26,10,0,0.55);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sub:     'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Lato', sans-serif;
+
+      --section-pad: clamp(4rem, 8vw, 7rem);
+      --radius:      8px;
+      --transition:  0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       GRAIN TEXTURE OVERLAY (SVG filter + pseudo)
+    ============================================================ */
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      opacity: 0.45;
+      z-index: 1;
+      mix-blend-mode: multiply;
+    }
+
+    /* ============================================================
+       TILE DIVIDER
+    ============================================================ */
+    .tile-divider {
+      width: 100%;
+      height: 6px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--chile) 0px,   var(--chile) 12px,
+          var(--gold)  12px,  var(--gold)  14px,
+          var(--ember) 14px,  var(--ember) 26px,
+          var(--gold)  26px,  var(--gold)  28px
+        );
+      opacity: 0.6;
+    }
+
+    /* ============================================================
+       SECTION LABEL STYLE
+    ============================================================ */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* ============================================================
+       FADE-IN-UP ANIMATION (Intersection Observer)
+    ============================================================ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+    .fade-up.delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), backdrop-filter var(--transition), padding var(--transition);
+    }
+    #nav.scrolled {
+      background: rgba(26, 10, 0, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.85rem 2rem;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0.85;
+      transition: opacity var(--transition), color var(--transition);
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0.6rem;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      z-index: 1002;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,10,0,0.97);
+      z-index: 1001;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .nav-overlay.open { display: flex; }
+    .nav-overlay a {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    .nav-overlay a:hover { color: var(--gold); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(26,10,0,0.35) 0%, rgba(139,37,0,0.72) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      padding-top: 80px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-h1 .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .hero-h1 .word.w1 { animation: fadeUp 0.7s ease 0.4s forwards; }
+    .hero-h1 .word.w2 { animation: fadeUp 0.7s ease 0.55s forwards; }
+    .hero-h1 .word.w3 { animation: fadeUp 0.7s ease 0.7s forwards; }
+    .hero-h1 .word.w4 { animation: fadeUp 0.7s ease 0.85s forwards; }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      color: rgba(255,253,247,0.88);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      line-height: 1.65;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1s forwards;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.15s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--ember);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1rem 2.25rem;
+      border-radius: var(--radius);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary:hover {
+      background: var(--chile);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,98,26,0.35);
+    }
+
+    .hero-address {
+      font-size: 0.85rem;
+      color: rgba(255,253,247,0.7);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color var(--transition);
+    }
+    .hero-address:hover { color: var(--gold); }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.5s forwards;
+    }
+    .scroll-indicator span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,253,247,0.5);
+    }
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid rgba(255,253,247,0.5);
+      border-bottom: 2px solid rgba(255,253,247,0.5);
+      transform: rotate(45deg);
+      animation: bounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(6px); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       AWARDS BAR
+    ============================================================ */
+    #awards {
+      background: var(--dark);
+      padding: 1.6rem 2rem;
+    }
+
+    .awards-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .award-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 2rem;
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+    .award-item .icon { font-size: 1.1rem; flex-shrink: 0; }
+    .award-item strong { color: var(--gold); }
+
+    .award-sep {
+      width: 1px;
+      height: 2rem;
+      background: rgba(200,148,26,0.3);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       STORY SECTION
+    ============================================================ */
+    #story {
+      background: var(--cream);
+      padding: var(--section-pad) 2rem;
+    }
+
+    .story-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .story-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--chile);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .story-text p {
+      font-size: 1rem;
+      color: rgba(26,10,0,0.78);
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .pull-quote {
+      margin: 2rem 0;
+      padding: 1.25rem 1.5rem;
+      border-left: 3px solid var(--ember);
+      background: rgba(232,98,26,0.05);
+    }
+    .pull-quote blockquote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--chile);
+      line-height: 1.5;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    .story-image {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .story-image img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .story-image::before {
+      content: '';
+      position: absolute;
+      inset: -12px -12px auto auto;
+      width: 120px;
+      height: 120px;
+      border: 3px solid var(--gold);
+      border-radius: 2px;
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    /* ============================================================
+       MENU SECTION
+    ============================================================ */
+    #menu {
+      background: var(--white);
+      padding: var(--section-pad) 2rem;
+    }
+
+    .menu-header {
+      max-width: 1160px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+
+    .menu-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--chile);
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-header p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Category tabs */
+    .menu-tabs {
+      max-width: 1160px;
+      margin: 0 auto 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.25rem;
+      border: 1.5px solid rgba(139,37,0,0.25);
+      border-radius: 100px;
+      background: transparent;
+      color: var(--chile);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: var(--chile);
+      color: var(--white);
+      border-color: var(--chile);
+    }
+
+    /* Menu grid */
+    .menu-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .menu-category {
+      display: none;
+    }
+    .menu-category.active {
+      display: contents;
+    }
+
+    /* Category heading spanning full width */
+    .cat-heading {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.5rem 0;
+    }
+    .cat-heading h3 {
+      font-family: var(--font-sub);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .cat-heading .cat-icon { font-size: 1.3rem; }
+    .cat-heading .cat-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-left: 0.25rem;
+    }
+
+    .menu-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: default;
+    }
+    .menu-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 24px rgba(139,37,0,0.1);
+    }
+
+    .menu-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .menu-card-name {
+      font-family: var(--font-sub);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.25;
+    }
+
+    .menu-card-price {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .menu-card-badges {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
+
+    .badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+    .badge-pop { background: var(--ember); color: var(--white); }
+    .badge-house { background: var(--chile); color: var(--white); }
+    .badge-try { background: var(--green); color: var(--white); }
+
+    .menu-note {
+      max-width: 1160px;
+      margin: 2.5rem auto 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 1rem 1.5rem;
+      border: 1px dashed rgba(139,37,0,0.2);
+      border-radius: var(--radius);
+    }
+
+    /* ============================================================
+       SIGNATURE EXPERIENCE
+    ============================================================ */
+    #experience {
+      position: relative;
+      background: var(--dark);
+      padding: var(--section-pad) 2rem;
+      overflow: hidden;
+    }
+    #experience::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .experience-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .experience-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .experience-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+
+    .exp-item {
+      text-align: center;
+    }
+    .exp-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .exp-item h3 {
+      font-family: var(--font-sub);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .exp-item p {
+      font-size: 0.9rem;
+      color: rgba(255,253,247,0.72);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials {
+      background: var(--cream);
+      padding: var(--section-pad) 2rem;
+    }
+
+    .testimonials-header {
+      max-width: 1160px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+    .testimonials-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--chile);
+    }
+
+    .testimonials-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-left: 3.5px solid var(--ember);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .testimonial-card q {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--dark);
+      line-height: 1.6;
+      quotes: "\201C" "\201D";
+    }
+    .testimonial-card q::before { content: open-quote; }
+    .testimonial-card q::after  { content: close-quote; }
+
+    .testimonial-attribution {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ratings-row {
+      max-width: 1160px;
+      margin: 2.5rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .rating-chip {
+      font-size: 0.82rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .rating-chip strong { color: var(--chile); }
+
+    /* ============================================================
+       HOURS & LOCATION
+    ============================================================ */
+    #hours {
+      background: var(--white);
+      padding: var(--section-pad) 2rem;
+    }
+
+    .hours-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .hours-block h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--chile);
+      margin-bottom: 2rem;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid rgba(139,37,0,0.1);
+    }
+    .hours-table td {
+      padding: 0.7rem 0;
+      font-size: 0.92rem;
+    }
+    .hours-table td:first-child {
+      font-weight: 700;
+      color: var(--dark);
+      width: 48%;
+    }
+    .hours-table td:last-child {
+      color: var(--muted);
+    }
+    .hours-table tr.closed td {
+      color: rgba(139,37,0,0.5);
+    }
+    .hours-table tr.closed td:last-child {
+      font-weight: 700;
+      color: var(--chile);
+    }
+
+    .hours-note {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-style: italic;
+    }
+    .hours-note .bakery-tip {
+      display: block;
+      margin-top: 0.75rem;
+      color: var(--green);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    /* Location card */
+    .location-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .location-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--chile), var(--ember));
+    }
+
+    .location-card h3 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--chile);
+      margin-bottom: 1rem;
+    }
+
+    .location-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .location-detail .loc-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .location-detail p {
+      font-size: 0.92rem;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+    .location-detail a {
+      color: var(--ember);
+      font-weight: 700;
+      transition: color var(--transition);
+    }
+    .location-detail a:hover { color: var(--chile); }
+
+    .btn-directions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      background: var(--chile);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-directions:hover {
+      background: var(--ember);
+      transform: translateY(-2px);
+    }
+
+    /* Neighborhood blurb */
+    .neighborhood {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: rgba(45,80,22,0.08);
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      color: var(--green);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--dark);
+      padding: 3.5rem 2rem 2rem;
+      position: relative;
+    }
+    footer::before {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--chile) 0px,  var(--chile) 12px,
+        var(--gold)  12px, var(--gold)  14px,
+        var(--ember) 14px, var(--ember) 26px,
+        var(--gold)  26px, var(--gold)  28px
+      );
+      opacity: 0.5;
+      position: absolute;
+      top: 0; left: 0; right: 0;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-brand .footer-logo {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand .footer-tagline {
+      font-family: var(--font-sub);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-bottom: 1.25rem;
+    }
+    .footer-brand p {
+      font-size: 0.8rem;
+      color: rgba(255,253,247,0.45);
+      line-height: 1.6;
+    }
+    .footer-brand .family-badge {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(200,148,26,0.35);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+    }
+
+    .footer-links h4 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,253,247,0.4);
+      margin-bottom: 1.25rem;
+    }
+    .footer-links ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,253,247,0.7);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-contact h4 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,253,247,0.4);
+      margin-bottom: 1.25rem;
+    }
+    .footer-contact p {
+      font-size: 0.88rem;
+      color: rgba(255,253,247,0.7);
+      line-height: 1.8;
+    }
+    .footer-contact a {
+      color: var(--ember);
+      transition: color var(--transition);
+    }
+    .footer-contact a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,253,247,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .footer-bottom p {
+      font-size: 0.73rem;
+      color: rgba(255,253,247,0.3);
+    }
+
+    /* ============================================================
+       RESPONSIVE — TABLET
+    ============================================================ */
+    @media (max-width: 900px) {
+      .story-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .story-image { order: -1; }
+      .story-image img { height: 340px; }
+
+      .experience-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .testimonials-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+
+      .hours-inner { grid-template-columns: 1fr; gap: 3rem; }
+
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE (≤768px)
+    ============================================================ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .award-sep { display: none; }
+      .award-item { padding: 0.4rem 1rem; font-size: 0.75rem; }
+
+      .menu-grid { grid-template-columns: 1fr; }
+      .cat-heading { grid-column: 1; }
+
+      .footer-inner { grid-template-columns: 1fr; }
+
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .ratings-row { flex-direction: column; gap: 0.75rem; }
+
+      /* Hero título menor em mobile */
+      .hero-h1 { font-size: clamp(2rem, 8vw, 3.5rem); }
+
+      /* Hero content: reduzir padding lateral */
+      .hero-content { padding: 80px 1rem 0; }
+
+      /* Imagem da story menor */
+      .story-image img { height: 240px; }
+
+      /* Espaçamentos menores em mobile */
+      .story-inner { gap: 2rem; }
+      .experience-header { margin-bottom: 2rem; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE PEQUENO (≤480px)
+    ============================================================ */
+    @media (max-width: 480px) {
+      /* Padding lateral reduzido globalmente */
+      #awards       { padding: 1rem; }
+      #story        { padding: clamp(2.5rem, 6vw, 4rem) 1rem; }
+      #menu         { padding: clamp(2.5rem, 6vw, 4rem) 1rem; }
+      #experience   { padding: clamp(2.5rem, 6vw, 4rem) 1rem; }
+      #testimonials { padding: clamp(2.5rem, 6vw, 4rem) 1rem; }
+      #hours        { padding: clamp(2.5rem, 6vw, 4rem) 1rem; }
+      footer        { padding: 2.5rem 1rem 1.5rem; }
+
+      /* Awards mais compacto */
+      .award-item { padding: 0.25rem 0.5rem; font-size: 0.7rem; }
+
+      /* Menu tabs: 2 por linha */
+      .tab-btn {
+        flex: 0 0 calc(50% - 0.25rem);
+        padding: 0.4rem 0.5rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+
+      /* Location card menos comprimido */
+      .location-card { padding: 1.5rem; }
+
+      /* Footer gap menor */
+      .footer-inner { gap: 1.5rem; }
+
+      /* Nav padding menor */
+      #nav        { padding: 0.8rem 1rem; }
+      #nav.scrolled { padding: 0.6rem 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">Taqueria La Familia</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#hours">Hours &amp; Location</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <a href="#story" class="overlay-link">Our Story</a>
+    <a href="#menu" class="overlay-link">Menu</a>
+    <a href="#hours" class="overlay-link">Hours &amp; Location</a>
+    <a href="#testimonials" class="overlay-link">Reviews</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-bg" role="img" aria-label="Authentic Mexican street tacos on a wooden surface"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">North Denver &nbsp;·&nbsp; Est. 12 Years</p>
+
+      <h1 class="hero-h1" aria-label="Where Everyone Is Familia.">
+        <span class="word w1">Where</span>&nbsp;<span class="word w2">Everyone</span><br>
+        <span class="word w3">Is</span>&nbsp;<span class="word w4"><em>Familia.</em></span>
+      </h1>
+
+      <p class="hero-sub">
+        Authentic Mexican flavors from Zacatecas, served with love from a family of four.
+        West Highlands' best-kept secret&nbsp;— until now.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#menu" class="btn-primary">View Our Menu</a>
+        <a href="https://maps.google.com/?q=2642+W+32nd+Ave+Denver+CO+80211"
+           class="hero-address"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Get directions to 2642 W 32nd Ave, Denver">
+          📍 2642 W 32nd Ave, Denver
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       AWARDS BAR
+  ============================================================ -->
+  <section id="awards" aria-label="Awards and recognition">
+    <div class="awards-inner">
+      <div class="award-item fade-up">
+        <span class="icon">🏆</span>
+        <span><strong>Westword Best of Denver 2024</strong> — Best Budget-Friendly Mexican Restaurant</span>
+      </div>
+      <div class="award-sep" aria-hidden="true"></div>
+      <div class="award-item fade-up delay-2">
+        <span class="icon">⭐</span>
+        <span><strong>4.7 Stars</strong> · 1,300+ Reviews Across Google, Yelp &amp; More</span>
+      </div>
+      <div class="award-sep" aria-hidden="true"></div>
+      <div class="award-item fade-up delay-4">
+        <span class="icon">❤️</span>
+        <span>Loved by <strong>North Denver</strong> for 12+ Years</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       OUR STORY
+  ============================================================ -->
+  <section id="story" aria-labelledby="story-heading">
+    <div class="story-inner">
+      <div class="story-text">
+        <span class="section-label fade-up">The Familia Behind the Food</span>
+        <h2 id="story-heading" class="fade-up delay-1">From Zacatecas<br>to West Highlands</h2>
+
+        <p class="fade-up delay-2">
+          Freddy came from Zacatecas, Mexico with a simple conviction: that the most nourishing thing
+          a person can offer is a meal made from scratch, with care, for anyone who walks through the door.
+          More than twelve years ago, he opened Taqueria La Familia with his sister, daughter, and son —
+          and not much else beyond great recipes and a big heart.
+        </p>
+        <p class="fade-up delay-3">
+          Today, you'll find just four tables inside and a warm patio when the Colorado sun allows.
+          You'll be greeted with complimentary chips and two kinds of house-made salsa before you even
+          pick up a menu. The food is made fresh every day. Nothing comes from a can that shouldn't.
+          And if Freddy's around, he'll make sure you leave full and happy — that's just how familia works.
+        </p>
+
+        <div class="pull-quote fade-up delay-4">
+          <blockquote>
+            "If you know, you know — and north Denver knows."
+          </blockquote>
+          <cite>— Westword, 2024</cite>
+        </div>
+      </div>
+
+      <div class="story-image fade-up delay-2">
+        <img
+          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+          alt="Warm Mexican kitchen with fresh food being prepared"
+          loading="lazy"
+          width="900"
+          height="520"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       MENU
+  ============================================================ -->
+  <section id="menu" aria-labelledby="menu-heading">
+    <div class="menu-header fade-up">
+      <span class="section-label">What We Make</span>
+      <h2 id="menu-heading">The Menu</h2>
+      <p>Breakfast served all day. No shortcuts. No alcohol. Just real food.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      <button class="tab-btn active" data-cat="breakfast" role="tab" aria-selected="true">🌅 Breakfast</button>
+      <button class="tab-btn" data-cat="tacos" role="tab" aria-selected="false">🌮 Tacos</button>
+      <button class="tab-btn" data-cat="burritos" role="tab" aria-selected="false">🫔 Burritos</button>
+      <button class="tab-btn" data-cat="plates" role="tab" aria-selected="false">🍽️ Plates</button>
+      <button class="tab-btn" data-cat="seafood" role="tab" aria-selected="false">🐟 Seafood</button>
+      <button class="tab-btn" data-cat="sides" role="tab" aria-selected="false">🥑 Sides</button>
+      <button class="tab-btn" data-cat="drinks" role="tab" aria-selected="false">🥛 Drinks</button>
+    </div>
+
+    <div class="menu-grid" role="tabpanel">
+
+      <!-- BREAKFAST -->
+      <div class="menu-category active" id="cat-breakfast" data-category="breakfast">
+        <div class="cat-heading">
+          <span class="cat-icon">🌅</span>
+          <h3>Breakfast <span class="cat-sub">Served all day</span></h3>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Steak and Eggs</span>
+            <span class="menu-card-price">$8.99</span>
+          </div>
+          <p class="menu-card-desc">Served with potatoes and beans</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Bacon, Eggs &amp; Tocino con Huevos</span>
+            <span class="menu-card-price">$6.99</span>
+          </div>
+          <p class="menu-card-desc">With potatoes and toast</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Chorizo Breakfast</span>
+            <span class="menu-card-price">$6.99</span>
+          </div>
+          <p class="menu-card-desc">With eggs and beans</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Huevos Rancheros</span>
+            <span class="menu-card-price">$6.99</span>
+          </div>
+          <p class="menu-card-desc">With rice, beans, lettuce and tomatoes</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Breakfast Burrito</span>
+            <span class="menu-card-price">$7.50</span>
+          </div>
+          <p class="menu-card-desc">Bacon or chorizo, smothered with eggs and potatoes</p>
+        </div>
+      </div>
+
+      <!-- TACOS -->
+      <div class="menu-category" id="cat-tacos" data-category="tacos">
+        <div class="cat-heading">
+          <span class="cat-icon">🌮</span>
+          <h3>Tacos <span class="cat-sub">The star of the show</span></h3>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Tacos Plate</span>
+            <span class="menu-card-price">$11.99</span>
+          </div>
+          <p class="menu-card-desc">5 street-style tacos, choice of 2 meats, with guacamole or avocado slices. Our most popular order.</p>
+          <div class="menu-card-badges"><span class="badge badge-pop">Most Popular</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Single Taco</span>
+            <span class="menu-card-price">$3.40</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Al Pastor</span>
+            <span class="menu-card-price">$9.99</span>
+          </div>
+          <p class="menu-card-desc">With onions, cilantro and salsa</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Carne Asada</span>
+            <span class="menu-card-price">$9.99</span>
+          </div>
+          <p class="menu-card-desc">With pico de gallo and avocado</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Lengua (Beef Tongue)</span>
+            <span class="menu-card-price">$8.99</span>
+          </div>
+          <p class="menu-card-desc">With onions, cilantro and salsa</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Buche (Pork Stomach)</span>
+            <span class="menu-card-price">$8.99</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Tripa</span>
+            <span class="menu-card-price">$8.99</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Veggie Tacos</span>
+            <span class="menu-card-price">$10.95</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BURRITOS -->
+      <div class="menu-category" id="cat-burritos" data-category="burritos">
+        <div class="cat-heading">
+          <span class="cat-icon">🫔</span>
+          <h3>Burritos</h3>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Smothered Burrito</span>
+            <span class="menu-card-price">$8.99</span>
+          </div>
+          <p class="menu-card-desc">Ground beef, chicken, steak or pork. A local favorite.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Burrito</span>
+            <span class="menu-card-price">$3.50</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Cheese &amp; Bean Burrito</span>
+            <span class="menu-card-price">$3.00</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">El Grande Super Burrito (Burrito Ahogado)</span>
+            <span class="menu-card-price">$8.99</span>
+          </div>
+          <p class="menu-card-desc">Chicharrones, pork or steak</p>
+        </div>
+      </div>
+
+      <!-- PLATES -->
+      <div class="menu-category" id="cat-plates" data-category="plates">
+        <div class="cat-heading">
+          <span class="cat-icon">🍽️</span>
+          <h3>Plates</h3>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Enchilada Plate</span>
+            <span class="menu-card-price">$9.99</span>
+          </div>
+          <p class="menu-card-desc">Beef, chicken or cheese. With rice, lettuce and tomatoes</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Combination Plate</span>
+            <span class="menu-card-price">$9.99</span>
+          </div>
+          <p class="menu-card-desc">Smothered burrito + enchilada of your choice</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Flauta Plate</span>
+            <span class="menu-card-price">$9.99</span>
+          </div>
+          <p class="menu-card-desc">Pork or chicken. With rice, beans, sour cream and avocado</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Costillas de Puerco (Pork Ribs)</span>
+            <span class="menu-card-price">$9.99</span>
+          </div>
+          <p class="menu-card-desc">With green chile, rice, beans and fried potatoes</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Green Chile Plate</span>
+            <span class="menu-card-price">$9.99</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Bistek Ranchero</span>
+            <span class="menu-card-price">$9.99</span>
+          </div>
+          <p class="menu-card-desc">With rice, beans and potatoes</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Chile Rellenos Combo</span>
+            <span class="menu-card-price">$10.99</span>
+          </div>
+          <p class="menu-card-desc">1 chile relleno, 1 taco, 1 enchilada</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Gorditas Plate</span>
+            <span class="menu-card-price">$9.50</span>
+          </div>
+          <p class="menu-card-desc">Stuffed with pork, steak, chicken or cheese</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Mexican Hamburger</span>
+            <span class="menu-card-price">$7.99</span>
+          </div>
+          <p class="menu-card-desc">A house specialty: beef patty smothered inside a flour tortilla with beans, fries, lettuce and tomatoes. Sounds wild. Tastes legendary.</p>
+          <div class="menu-card-badges"><span class="badge badge-house">House Specialty</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Bistec a la Mexicana</span>
+            <span class="menu-card-price">$12.99</span>
+          </div>
+          <p class="menu-card-desc">Chunks of steak with tomatoes, onions, serrano. With refried beans, rice, potato rounds.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Fajitas</span>
+            <span class="menu-card-price">$12.99</span>
+          </div>
+          <p class="menu-card-desc">Chicken, beef or shrimp. With rice, beans, avocado and sour cream</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">NY Strip / Chuleta de Res (12oz)</span>
+            <span class="menu-card-price">$12.99</span>
+          </div>
+          <p class="menu-card-desc">With rice, beans, potatoes and guacamole</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Menudo</span>
+            <span class="menu-card-price">$8.99</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Caldo de Res</span>
+            <span class="menu-card-price">$7.99</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEAFOOD -->
+      <div class="menu-category" id="cat-seafood" data-category="seafood">
+        <div class="cat-heading">
+          <span class="cat-icon">🐟</span>
+          <h3>Seafood</h3>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Coctel de Camarones Grande</span>
+            <span class="menu-card-price">$12.99</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Coctel de Camarones</span>
+            <span class="menu-card-price">$10.99</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Caldo de Camarones y Pescado</span>
+            <span class="menu-card-price">$10.99</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Camarones Rancheros (spicy)</span>
+            <span class="menu-card-price">$12.99</span>
+          </div>
+          <p class="menu-card-desc">With rice, potatoes, guacamole and beans</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Fish Tacos</span>
+            <span class="menu-card-price">$9.75</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Tostadas de Ceviche (3 tostadas)</span>
+            <span class="menu-card-price">$12.99</span>
+          </div>
+          <p class="menu-card-desc">With avocado</p>
+        </div>
+      </div>
+
+      <!-- SIDES -->
+      <div class="menu-category" id="cat-sides" data-category="sides">
+        <div class="cat-heading">
+          <span class="cat-icon">🥑</span>
+          <h3>Sides</h3>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Guacamole, Chips &amp; Salsa</span>
+            <span class="menu-card-price">$5.00</span>
+          </div>
+          <p class="menu-card-desc">Free chips &amp; 2 salsas come with every order</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Chicharrones</span>
+            <span class="menu-card-price">$5.00</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Tortas</span>
+            <span class="menu-card-price">$5.00</span>
+          </div>
+          <p class="menu-card-desc">Asada, marinated pork or ham</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Chile Cheese Fries / Papas Smothered</span>
+            <span class="menu-card-price">$5.99</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="menu-category" id="cat-drinks" data-category="drinks">
+        <div class="cat-heading">
+          <span class="cat-icon">🥛</span>
+          <h3>Drinks</h3>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Horchata</span>
+          </div>
+          <p class="menu-card-desc">A massive cup — order one, share three.</p>
+          <div class="menu-card-badges"><span class="badge badge-try">Must Try</span></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Agua Fresca</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <span class="menu-card-name">Mexican Bottled Sodas</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /menu-grid -->
+
+    <p class="menu-note fade-up">
+      🍃 Lots of vegetarian &amp; gluten-free options available. Ask us! &nbsp;·&nbsp; No alcohol served.
+    </p>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       SIGNATURE EXPERIENCE
+  ============================================================ -->
+  <section id="experience" aria-labelledby="experience-heading">
+    <div class="experience-inner">
+      <div class="experience-header fade-up">
+        <span class="section-label" style="color: var(--gold);">Why People Keep Coming Back</span>
+        <h2 id="experience-heading">The La Familia Experience</h2>
+      </div>
+
+      <div class="experience-grid">
+        <div class="exp-item fade-up delay-1">
+          <span class="exp-icon" aria-hidden="true">🫓</span>
+          <h3>Free Chips &amp; Salsa</h3>
+          <p>Every table starts with complimentary chips and two house-made salsas — one of them is a warm green chile with hunks of meat. People have bought 32oz to-go. Seriously.</p>
+        </div>
+        <div class="exp-item fade-up delay-3">
+          <span class="exp-icon" aria-hidden="true">🥑</span>
+          <h3>Guacamole on Every Taco</h3>
+          <p>Order the taco plate and guac or fresh avocado slices come on top. No upcharge. No games. Just the good stuff, every time.</p>
+        </div>
+        <div class="exp-item fade-up delay-5">
+          <span class="exp-icon" aria-hidden="true">☀️</span>
+          <h3>Dog-Friendly Patio</h3>
+          <p>Colorado's 300 days of sunshine were made for our little outdoor patio. Bring your dog. Grab a horchata. Stay a while.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="testimonials-header fade-up">
+      <span class="section-label">What People Are Saying</span>
+      <h2 id="testimonials-heading">The Reviews Say It Better Than We Can</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <article class="testimonial-card fade-up delay-1">
+        <q>This was the last meal I had in Denver before leaving — and it was the PERFECT meal.</q>
+        <p class="testimonial-attribution">— Yelp Review</p>
+      </article>
+      <article class="testimonial-card fade-up delay-3">
+        <q>I've never had such creamy guacamole before. I'll be thinking about this meal for a long time.</q>
+        <p class="testimonial-attribution">— Google Review</p>
+      </article>
+      <article class="testimonial-card fade-up delay-5">
+        <q>The owner always makes you feel at home. I've been coming here since high school.</q>
+        <p class="testimonial-attribution">— Google Review</p>
+      </article>
+    </div>
+
+    <div class="ratings-row fade-up">
+      <span class="rating-chip">⭐ <strong>4.7</strong> on Google</span>
+      <span style="color: rgba(26,10,0,0.2); font-size: 1.2rem;">·</span>
+      <span class="rating-chip">⭐ <strong>4.5</strong> on Yelp</span>
+      <span style="color: rgba(26,10,0,0.2); font-size: 1.2rem;">·</span>
+      <span class="rating-chip">🏆 <strong>Best of Denver 2024</strong></span>
+    </div>
+  </section>
+
+  <div class="tile-divider" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       HOURS & LOCATION
+  ============================================================ -->
+  <section id="hours" aria-labelledby="hours-heading">
+    <div class="hours-inner">
+      <div class="hours-block">
+        <span class="section-label fade-up">Come Find Us</span>
+        <h2 id="hours-heading" class="fade-up delay-1">Hours &amp; Location</h2>
+
+        <table class="hours-table fade-up delay-2" aria-label="Restaurant hours">
+          <tbody>
+            <tr>
+              <td>Monday</td>
+              <td>8:30 AM – 9:00 PM</td>
+            </tr>
+            <tr class="closed">
+              <td>Tuesday</td>
+              <td>Closed</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td>8:30 AM – 9:00 PM</td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td>8:30 AM – 9:00 PM</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>8:30 AM – 9:00 PM</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>8:30 AM – 9:00 PM</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>8:30 AM – 9:00 PM</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="hours-note fade-up delay-3">
+          No reservations needed. Walk-ins welcome. Seating is limited — arrive early or grab it to go.
+          <span class="bakery-tip">🥐 Craving something sweet after? Rosales Mexican Bakery is right next door.</span>
+        </p>
+      </div>
+
+      <div class="location-card fade-up delay-2">
+        <h3>Taqueria La Familia</h3>
+
+        <div class="location-detail">
+          <span class="loc-icon" aria-hidden="true">📍</span>
+          <p>
+            2642 W 32nd Ave<br>Denver, CO 80211<br>
+            <em style="font-size:0.82rem; color: var(--muted);">In the heart of West Highlands</em>
+          </p>
+        </div>
+
+        <div class="location-detail">
+          <span class="loc-icon" aria-hidden="true">📞</span>
+          <p><a href="tel:+13034332332">(303) 433-2332</a></p>
+        </div>
+
+        <div class="location-detail">
+          <span class="loc-icon" aria-hidden="true">📘</span>
+          <p>
+            <a href="https://facebook.com/TaqueriaLaFamilia32" target="_blank" rel="noopener noreferrer">
+              facebook.com/TaqueriaLaFamilia32
+            </a>
+          </p>
+        </div>
+
+        <a
+          href="https://maps.google.com/?q=2642+W+32nd+Ave+Denver+CO+80211"
+          class="btn-directions"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Get directions to Taqueria La Familia on Google Maps"
+        >
+          <span aria-hidden="true">→</span> Get Directions
+        </a>
+
+        <div class="neighborhood" role="note">
+          🏘️ West Highlands — walkable, vibrant, and worth the drive from anywhere in Denver.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">Taqueria La Familia</p>
+        <p class="footer-tagline">"Where everyone is familia."</p>
+        <p>A family-owned taqueria in the heart of West Highlands, Denver. Made fresh every day by Freddy and his family — just like it's always been.</p>
+        <span class="family-badge">Family-Owned Since 2012</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#hours">Hours &amp; Location</a></li>
+          <li><a href="https://facebook.com/TaqueriaLaFamilia32" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>
+          2642 W 32nd Ave<br>
+          Denver, CO 80211<br><br>
+          <a href="tel:+13034332332">(303) 433-2332</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Taqueria La Familia · 2642 W 32nd Ave, Denver CO · (303) 433-2332</p>
+      <p>No alcohol served · Open Mon, Wed–Sun 8:30 AM – 9:00 PM</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── NAV SCROLL BEHAVIOR ──────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── HAMBURGER MENU ───────────────────────────────────────────
+    const toggle   = document.getElementById('navToggle');
+    const overlay  = document.getElementById('navOverlay');
+    const overlayLinks = overlay.querySelectorAll('.overlay-link');
+
+    function closeMenu() {
+      toggle.classList.remove('open');
+      overlay.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.classList.toggle('open');
+      overlay.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    overlayLinks.forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    // ── INTERSECTION OBSERVER (fade-up) ──────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ── MENU TABS ────────────────────────────────────────────────
+    const tabs = document.querySelectorAll('.tab-btn');
+    const categories = document.querySelectorAll('.menu-category');
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.cat;
+
+        // Update tab state
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        // Show/hide categories
+        categories.forEach(cat => {
+          if (cat.dataset.category === target) {
+            cat.classList.add('active');
+          } else {
+            cat.classList.remove('active');
+          }
+        });
+
+        // Scroll menu into view smoothly on mobile
+        if (window.innerWidth <= 768) {
+          document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── PARALLAX HERO (lightweight, RAF) ─────────────────────────
+    const heroBg = document.querySelector('.hero-bg');
+    let ticking = false;
+
+    function updateParallax() {
+      if (window.innerWidth <= 768) { ticking = false; return; }
+      const scrollY = window.scrollY;
+      if (scrollY < window.innerHeight) {
+        heroBg.style.transform = `translateY(${scrollY * 0.38}px)`;
+      }
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
